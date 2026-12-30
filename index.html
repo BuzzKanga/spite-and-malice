@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Spite and Malice</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="top-bar">
+        <div class="brand">
+          <h1>Spite &amp; Malice</h1>
+        </div>
+        <div class="top-controls">
+          <div id="turn-banner" class="turn-banner" aria-live="polite">Loading…</div>
+          <span id="turn-counter" class="pill">Turn 1</span>
+          <button
+            id="toggle-log-btn"
+            type="button"
+            class="btn-secondary"
+            aria-expanded="false"
+            aria-controls="log-drawer"
+          >
+            Show Move Log
+          </button>
+          <button id="new-game-btn" type="button" class="btn-primary">New Game</button>
+        </div>
+      </header>
+
+      <main class="layout">
+        <section class="board" aria-label="Game Table">
+          <!-- Opponent Zone -->
+          <section class="zone zone-opponent" aria-label="Opponent Zone">
+            <div class="zone-header">
+              <h2>Opponent</h2>
+              <span id="ai-hand-count" class="pill">Hand: 5</span>
+            </div>
+            <div class="zone-row">
+              <div class="pile-group">
+                <div class="pile-label">AI Payoff <span id="ai-payoff-count" class="count-badge">20</span></div>
+                <div id="ai-payoff-slot" class="card-slot"></div>
+              </div>
+              <div class="discard-row-wrap">
+                <div class="pile-label">AI Discard Piles</div>
+                <div id="ai-discards" class="discard-row"></div>
+              </div>
+              <div class="hand-group">
+                <div class="pile-label">AI Hand</div>
+                <div id="ai-hand-backs" class="hand-backs"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Center Zone -->
+          <section class="zone zone-center" aria-label="Center Zone">
+            <div class="center-row">
+              <div class="pile-group">
+                <div class="pile-label">Draw Pile</div>
+                <div id="draw-pile" class="deck-card">
+                  <span class="deck-count" id="draw-count">54</span>
+                  <span class="deck-caption">cards</span>
+                </div>
+              </div>
+
+              <div class="build-row-wrap">
+                <div class="pile-label">Build Piles (A → Q, K Wild)</div>
+                <div id="build-piles" class="build-row"></div>
+              </div>
+
+              <div class="pile-group">
+                <div class="pile-label">Completed</div>
+                <div id="completed-pile" class="deck-card completed-card">
+                  <span class="deck-count" id="completed-count">0</span>
+                  <span class="deck-caption">cards</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Human Zone -->
+          <section class="zone zone-human" aria-label="Player Zone">
+            <div class="zone-header">
+              <h2>You</h2>
+              <span id="feedback-bar" class="feedback-bar" role="status" aria-live="polite">
+                Select a card from your Hand, Payoff, or Discard top.
+              </span>
+            </div>
+
+            <div class="zone-row">
+              <div class="pile-group">
+                <div class="pile-label">Your Payoff <span id="human-payoff-count" class="count-badge">20</span></div>
+                <div id="human-payoff-slot" class="card-slot"></div>
+              </div>
+
+              <div class="discard-row-wrap">
+                <div class="pile-label">Your Discard Piles (Discard from Hand to end turn)</div>
+                <div id="human-discards" class="discard-row"></div>
+              </div>
+
+              <div class="hand-group">
+                <div class="pile-label">Your Hand <span id="human-hand-count" class="count-badge">5</span></div>
+                <div id="human-hand" class="hand-row"></div>
+              </div>
+            </div>
+          </section>
+        </section>
+
+        <aside id="log-drawer" class="sidebar hidden" aria-label="Move Log">
+          <div class="sidebar-header">
+            <h2>Move Log</h2>
+            <button id="close-log-btn" type="button" class="btn-icon" aria-label="Close Move Log">
+              ✕
+            </button>
+          </div>
+          <ol id="move-log" class="move-log"></ol>
+        </aside>
+      </main>
+    </div>
+
+    <script type="module" src="./src/ui/main.js"></script>
+  </body>
+</html>
